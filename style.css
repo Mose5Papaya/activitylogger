@@ -1,0 +1,681 @@
+:root {
+    --ht-border-width: 3px;
+    --ht-primary-bg: #fc5147;
+    --ht-secondary-bg: #d5e5f5;
+    --ht-primary-txt: #fff5f5;
+    --ht-secondary-txt: #1f2d3d;
+    --ht-background: #f7fbfe;
+    --ht-selected: #fb9842;
+    --ht-today: #90c3fd;
+    --ht-icon-idle: #aaa;
+    --ht-icon-active: #031e3d;
+    --ht-border-radius: 15px;
+    --ht-list-hover: rgba(0,0,0,0.08);
+}
+
+body.dark {
+    --ht-secondary-bg: #354158;
+    --ht-secondary-txt: #e6e9ef;
+    --ht-background: #1c1f26;
+    --ht-selected: #fb9842;
+    --ht-today: #6086b3;
+    --ht-icon-idle: #aaa;
+    --ht-icon-active: #60a4f3;
+    --ht-list-hover: rgba(255,255,255,0.15);
+}
+
+
+.color1 {
+    background-color: #800000;
+}
+
+.color2 {
+    background-color: #cc0000;
+}
+
+.color3 {
+    background-color: #ff1a1a;
+}
+
+.color4 {
+    background-color: #ff6666;
+}
+
+.color5 {
+    background-color: #ffb3b3;
+}
+
+.color6 {
+    background-color: #803e00;
+}
+
+.color7 {
+    background-color: #cc6300;
+}
+
+.color8 {
+    background-color: #ff881a;
+}
+
+.color9 {
+    background-color: #ffb066;
+}
+
+.color10 {
+    background-color: #ffd7b3;
+}
+
+.color11 {
+    background-color: #806600;
+}
+
+.color12 {
+    background-color: #cca300;
+}
+
+.color13 {
+    background-color: #ffd11a;
+}
+
+.color14 {
+    background-color: #ffe066;
+}
+
+.color15 {
+    background-color: #fff0b3;
+}
+
+.color16 {
+    background-color: #22621e;
+}
+
+.color17 {
+    background-color: #379c30;
+}
+
+.color18 {
+    background-color: #58c94f;
+}
+
+.color19 {
+    background-color: #8fdb8a;
+}
+
+.color20 {
+    background-color: #c7edc4;
+}
+
+.color21 {
+    background-color: #003580;
+}
+
+.color22 {
+    background-color: #0055cc;
+}
+
+.color23 {
+    background-color: #1a79ff;
+}
+
+.color24 {
+    background-color: #66a6ff;
+}
+
+.color25 {
+    background-color: #b3d2ff;
+}
+
+.color26 {
+    background-color: #370080;
+}
+
+.color27 {
+    background-color: #5800cc;
+}
+
+.color28 {
+    background-color: #7d1aff;
+}
+
+.color29 {
+    background-color: #a866ff;
+}
+
+.color30 {
+    background-color: #d4b3ff;
+}
+
+.color31 {
+    background-color: #404040;
+}
+
+.color32 {
+    background-color: #666666;
+}
+
+.color33 {
+    background-color: #8c8c8c;
+}
+
+.color34 {
+    background-color: #b3b3b3;
+}
+
+.color35 {
+    background-color: #d9d9d9;
+}
+
+body {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    font-family: "Inter", system-ui, sans-serif;
+    gap: 20px;
+    background: #355c98 url("office-supplies-keyboard-coffee-cup-card-eyeglasses-candle-headphone-blue-background_23-2148041892.jpg") center /cover no-repeat fixed;
+    font-size: 1.1em;
+    border: 10px solid;
+    border-image-source: linear-gradient(rgba(0,0,0,0.4));
+    border-image-slice: fill 1;
+    color: var(--ht-secondary-txt);
+}
+
+h1 {
+    text-align: center;
+    font-family: "Playfair Display", serif;
+    font-weight: bold;
+    color: var(--ht-primary-txt);
+    letter-spacing: 0.03em;
+}
+.ht-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+#calendarContainer {
+    width: 500px;
+    min-width: 300px;
+}
+
+#calendarDiv {
+    border: var(--ht-border-width) solid black;
+    background-color: var(--ht-background);
+    border-radius: var(--ht-border-radius);
+}
+
+#calendarHeading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 10px;
+    background-color: var(--ht-primary-bg);
+    color: var(--ht-primary-txt);
+    font-family: "Playfair Display", serif;
+    font-weight: 700;
+    border-radius: calc(var(--ht-border-radius) - var(--ht-border-width)) calc(var(--ht-border-radius) - var(--ht-border-width)) 0 0;
+}
+#calendarTitle {
+    margin: 0;
+}
+
+#themeTogglerContainer {
+    flex: 0 0 100%;
+}
+
+#themeTogglerContainer > div {
+    width: 1em;
+    height: 1em;
+    line-height: 1em;
+    text-align: center;
+    padding: 5px;
+    cursor: pointer;
+    background: url('wb_sunny_22dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg') no-repeat center;
+}
+
+.dark #themeTogglerContainer > div {
+    background: url('dark_mode_22dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg') no-repeat center;
+}
+
+#prevMonth, #nextMonth {
+    font-size: 2.5em;
+    cursor: pointer;
+}
+
+#days-label {
+    text-align: center;
+}
+
+.days, #days-label {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    padding: 5px;
+    margin: 5px;
+}
+
+.day {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    border: 1px solid black;
+    font-weight: 500;
+    text-align: center;
+    cursor: pointer;
+    background-color: var(--ht-secondary-bg);
+    color: var(--ht-secondary-txt);
+    transition: background-color 0.12s ease,
+                box-shadow 0.12s ease;
+}
+
+.day:not(.selected):hover {
+    background: rgba(37, 99, 235, 0.08);
+    box-shadow: inset 0 0 0 1px var(--ht-secondary-txt);
+}
+
+.dark .day:not(.selected):hover {
+    background: rgba(113, 152, 236, 0.8);
+    box-shadow: inset 0 0 0 1px var(--ht-secondary-txt);
+}
+
+.day.selected {
+    border-color: var(--ht-selected);
+    outline: 4px solid var(--ht-selected);
+}
+
+#presentButton {
+    display: block;
+    margin: 0 auto 10px auto;
+}
+
+.calendarHabitContainer {
+    width: 30%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+}
+
+.calendarHabitItem {
+    height: 5px;
+}
+
+.dayNumber {
+    flex-grow: 1;
+}
+
+.greyed-out-day {
+    filter: opacity(0.4);
+}
+
+.today {
+    background-color: var(--ht-today);
+}
+
+#habitCheckContainer, #habitLastDidContainer {
+    border: var(--ht-border-width) solid black;
+    padding: 10px;
+    background-color: var(--ht-secondary-bg);
+    color: var(--ht-secondary-txt);
+}
+
+.habitCheckItem, #habitLastDidText {
+    border-bottom: 1px solid rgba(0,0,0,0.25);
+    padding: 5px 10px;
+    margin-bottom: 5px;
+    transition: background-color 0.12s ease;
+}
+
+.dark .habitCheckItem, .dark #habitLastDidText {
+    border-color: rgba(255,255,255,0.25);
+}
+
+#habitLastDidText {
+    text-align: center;
+    margin-top: 10px;
+}
+
+#habitLastClear {
+    display: block;
+    margin: auto;
+}
+
+.habitCheckItem:hover {
+    background-color: var(--ht-list-hover);
+}
+
+.habitCheckbox {
+    display: none;
+}
+
+.habitCheckbox-label {
+    border: 1px solid var(--ht-secondary-txt);
+    background-color: var(--ht-primary-txt);
+    text-align: center;
+    color: transparent;
+    padding: 1px 4px;
+    cursor: pointer;
+    transition: box-shadow 0.12s ease;
+}
+
+.habitCheckbox-label:hover {
+    box-shadow: 0 0 0 1px var(--ht-secondary-txt);
+}
+
+.habitCheckbox:checked + .habitCheckbox-label {
+    color: var(--ht-primary-bg);
+}
+
+/* .habitCheckbox:checked + .habitCheckbox-label:hover {
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.35);
+} */
+#habitLastDidList {
+    font-size: 0.9em;
+}
+
+#habitLastDidList, #habitLastDidText {
+    margin-bottom: 10px;
+}
+
+#habitLastDidList input {
+    display: none;
+}
+
+#habitLastDidList label {
+    display: block;
+    padding: 8px 10px;
+    cursor: pointer;
+    border-radius: 0px;
+    margin: 4px 0;
+    transition: background 0.15s ease;
+}
+
+#habitLastDidList label:hover {
+    background: var(--ht-list-hover);
+}
+
+#habitLastDidList label:has(input:checked) {
+    border-left: 4px solid var(--ht-primary-bg);
+    padding-left: 6px;
+    /* background: rgba(255, 80, 80, 0.25); */
+}
+
+.lastdiditem {
+    margin: 10px 5px;
+    display:flex;
+    align-items: center;
+    gap: 5px;
+}
+
+#habitLastDidList .leftborder {
+    width: 4px;
+    height: 1.8em;
+}
+
+#habitList {
+    border: calc(var(--ht-border-width) - 1px) solid black;
+    background-color: var(--ht-background);
+    padding: 5px;
+    position: relative;
+}
+
+ul#habitListContainer {
+    list-style: none;
+    padding: 0;
+    
+}
+
+ul#habitListContainer li {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+ul#habitListContainer li:not(.legendSeparator) {
+    padding: 5px;
+}
+
+ul#habitListContainer li:not(.legendSeparator):hover {
+    background-color: var(--ht-list-hover);
+}
+
+ul#habitListContainer li.legendSeparator {
+    height: 10px;
+    background-color: var(--ht-icon-idle);
+    display: none;
+}
+
+ul#habitListContainer li.legendSeparator:hover {
+    background-color: var(--ht-icon-active);
+}
+
+ul#habitListContainer li.legendSeparator.active {
+    display: block;
+}
+
+
+ul#habitListContainer li .legendColorChange {
+    position: absolute;
+    left: -180px;
+    top: 0;
+    background-color: var(--ht-background);
+    border: 1px solid black;
+}
+
+.legend-tool-container {
+    display: flex;
+    gap: 5px;
+}
+
+.legend-text, .legend-edit {
+    flex-grow: 1;
+    font-size: 0.9em;
+}
+
+.legend-text.active {
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+#newHabitContainer {
+    border: calc(var(--ht-border-width) - 1px) solid black;
+    background-color: var(--ht-background);
+    padding: 5px;
+    text-align: center;
+    align-self: flex-start;
+}
+
+.color-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 3px 0;
+    margin:20px;
+}
+
+.habitColor {
+    width: 20px;
+    height: 20px;
+    border: 2px solid black;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.habitColor.selected {
+    border: 2px solid var(--ht-selected);
+    box-shadow: 0 0 0 3px var(--ht-selected);
+    transform: scale(1.1);
+}
+
+.habitLegend {
+    display: inline-block;
+    border: 1px solid black;
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+}
+
+.hidden {
+    visibility: hidden;
+}
+
+button.primary {
+    background: var(--ht-primary-bg);
+    color: var(--ht-primary-txt);
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: box-shadow 0.15s ease;
+}
+
+button.primary:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+button.primary:active {
+    box-shadow: 0 3px 5px rgba(0,0,0,0.15);
+}
+
+#addNewHabit {
+    width: 100%;
+}
+
+#toggleVisibleAll {
+    margin-bottom: 5px;
+}
+
+button.icon {
+    background-color: transparent;
+    border: none;
+    border-radius: 8px;
+    padding: 6px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+button.icon:hover {
+    background-color: rgba(0,0,0,0.06);
+}
+
+.dark button.icon:hover {
+    background-color: rgba(255,255,255,0.15);
+}
+
+button svg {
+    fill: var(--ht-icon-idle);
+}
+
+button.visible svg {
+    fill: var(--ht-icon-active);
+}
+
+button.legendDelete:hover {
+    background: rgba(255, 90, 79, 0.15);
+}
+button.legendDelete:hover svg {
+    fill: #ff5a4f;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+}
+
+.author {
+    text-align: right;
+    font-family: monospace;
+    font-size: 1.1em;
+    color: var(--ht-primary-txt);
+}
+
+
+@media (max-width: 1000px) {
+    ul#habitListContainer li .legendColorChange {
+        left: 40px;
+    }
+}
+
+
+.exit-left :is(#calendarTitle, .days, #habitCheckContainer > *) {
+    animation: exitLeft 0.2s cubic-bezier(0.25, 0.9, 0.35, 1);
+}
+
+.exit-right :is(#calendarTitle, .days, #habitCheckContainer > *) {
+    animation: exitRight 0.2s cubic-bezier(0.25, 0.9, 0.35, 1);
+}
+
+.enter-left :is(#calendarTitle, .days, #habitCheckContainer > *) {
+    animation: enterLeft 0.2s cubic-bezier(0.25, 0.9, 0.35, 1);
+}
+
+.enter-right :is(#calendarTitle, .days, #habitCheckContainer > *) {
+    animation: enterRight 0.2s cubic-bezier(0.25, 0.9, 0.35, 1);
+}
+
+.fade-in :is(#calendarTitle, .days, #habitCheckContainer > *) {
+    animation: fadeIn 0.2s cubic-bezier(0.25, 0.9, 0.35, 1);
+}
+
+.fade-out :is(#calendarTitle, .days, #habitCheckContainer > *) {
+    animation: fadeOut 0.2s cubic-bezier(0.25, 0.9, 0.35, 1);
+}
+
+
+@keyframes exitLeft {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    } to {
+        transform: translateX(-20px);
+        opacity: 0;
+    }
+}
+
+@keyframes exitRight {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    } to {
+        transform: translateX(20px);
+        opacity: 0;
+    }
+}
+
+@keyframes enterLeft {
+    from {
+        transform: translateX(-20px);
+        opacity: 0;
+    } to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes enterRight {
+    from {
+        transform: translateX(20px);
+        opacity: 0;
+    } to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    } to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    } to {
+        opacity: 0;
+    }
+}
